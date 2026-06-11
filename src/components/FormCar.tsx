@@ -12,24 +12,24 @@ export default function FormCar() {
     drop: "",
   });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     alert("Booking Successful ✅");
-
-    navigate("/vehicles"); // redirect
+    navigate("/vehicles");
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      
       <select
         name="carType"
         value={formData.carType}
